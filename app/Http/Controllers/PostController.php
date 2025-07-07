@@ -14,8 +14,7 @@ class PostController extends Controller
     public function index()
     {
         $posts = Post::orderBy("created_at", "desc")->paginate(10);
-        $categories = Category::get();
-        return view("dashboard", compact("categories","posts"));
+        return view("dashboard", compact("posts"));
     }
 
     /**
