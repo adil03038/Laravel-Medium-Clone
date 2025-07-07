@@ -22,21 +22,22 @@ class DatabaseSeeder extends Seeder
             "email_verified_at" => now(),
             "password" =>  Hash::make('password'),
         ]);
-        $categories = [
-            "Technology",
-            "Health",
-            "Lifestyle",
-            "Education",
-            "Travel",
-            "Food",
-            "Finance",
-            "Entertainment",
-        ];
+        
+        // $categories = [
+        //     "Technology",
+        //     "Health",
+        //     "Lifestyle",
+        //     "Education",
+        //     "Travel",
+        //     "Food",
+        //     "Finance",
+        //     "Entertainment",
+        // ];
 
-        foreach ($categories as $category) {
-            Category::create(["name" => $category,]);
-        }
+        // foreach ($categories as $category) {
+        //     Category::create(["name" => $category,]);
+        // }
 
-        Post::factory(100)->create();
+        // Post::factory(100)->create();
     }
 }
