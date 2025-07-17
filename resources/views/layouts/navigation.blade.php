@@ -13,7 +13,9 @@
             </div>
 
             <div class="flex">
-                <a href="{{route("post.create")}}" class="flex items-center">
+                @auth  
+                
+                <a href="{{route("post.create")}}" class="flex items-center px-2">
                     <x-primary-button>Create Post</x-primary-button>
                 </a>
 
@@ -50,6 +52,16 @@
                         </x-slot>
                     </x-dropdown>
                 </div>
+                @endauth
+
+                @guest
+                    <a href="{{route("register")}}" class="flex items-center px-2">
+                        <x-primary-button>Create an Account</x-primary-button>
+                    </a>
+                    <a href="{{route("login")}}" class="flex items-center px-2">
+                        <x-primary-button>Login</x-primary-button>
+                    </a>
+                @endguest
 
                 <!-- Hamburger -->
                 <div class="-me-2 flex items-center sm:hidden">
@@ -64,6 +76,7 @@
         </div>
     </div>
 
+    @auth
     <!-- Responsive Navigation Menu -->
     <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
 
@@ -92,4 +105,5 @@
             </div>
         </div>
     </div>
+    @endauth
 </nav>

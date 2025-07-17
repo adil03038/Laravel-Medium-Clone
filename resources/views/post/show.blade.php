@@ -7,14 +7,11 @@
 
                 {{-- User Avatar --}}
                 <div class="flex gap-4">
-                    @if ($post->user->imageUrl())
-                        <img src="{{$post->user->imageUrl()}}" alt="{{$post->user->name}}'s Avatar" class="w-12 h-12 rounded-full">
-                    @else 
-                        <img src="{{Storage::url("avatars/dummy_avatar.png")}}" alt="Dummy Avatar" class="w-12 h-12 rounded-full">
-                    @endif
+                    <x-user-avatar :user="$post->user" />
+
                     <div>
                         <div class="flex gap-2">
-                            <h3>{{$post->user->name}}</h3>
+                            <a class="hover:underline" href="{{route("profile.show",$post->user)}}">{{$post->user->name}}</a>
                             &middot;
                             <a href="#" class="text-emerald-600">Follow</a>
                         </div>
