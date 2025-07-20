@@ -10,11 +10,14 @@
                     <x-user-avatar :user="$post->user" />
 
                     <div>
-                        <div class="flex gap-2">
+                        <x-follow-ctr :user="$post->user" class="flex gap-2">
                             <a class="hover:underline" href="{{route("profile.show",$post->user)}}">{{$post->user->name}}</a>
                             &middot;
-                            <a href="#" class="text-emerald-600">Follow</a>
-                        </div>
+                            <button @click="follow()" class="" x-text="following ? 'Unfollow' : 'Follow'":class="following ? 'text-red-600' : 'text-emerald-600'">
+                                <span x-text="followersCount"></span> followers
+                                
+                            </button>
+                        </x-follow-ctr>
                         <div class="flex gap-2 text-sm text-gray-500">
                             {{$post->readTime()}} min read
                             &middot;
