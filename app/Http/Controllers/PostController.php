@@ -16,7 +16,7 @@ class PostController extends Controller
      */
     public function index()
     {
-        $posts = Post::orderBy("created_at", "desc")->paginate(10);
+        $posts = Post::latest()->paginate(10);
         return view("post.index", compact("posts"));
     }
 
@@ -78,5 +78,13 @@ class PostController extends Controller
     public function destroy(Post $post)
     {
         //
+    }
+
+    /**
+     * Display posts by category.
+     */
+    public function category(Category $category){
+        $posts = $category->posts()->latest()->paginate(10);
+        return view("post.index", compact("posts"));
     }
 }
