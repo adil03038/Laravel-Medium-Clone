@@ -77,4 +77,9 @@ class User extends Authenticatable implements MustVerifyEmail
             return null;
         }
     }
+
+    public function hasClapped(Post $post)
+    {
+        return $post->claps()->where('user_id', $this->id)->exists();
+    }
 }
