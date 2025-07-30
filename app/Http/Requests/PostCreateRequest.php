@@ -24,7 +24,7 @@ class PostCreateRequest extends FormRequest
         return [
             "title" => "required",
             "content" => "required",
-            "image" => "required|image|mimes:jpeg,png,jpg,gif,svg|max:2048",
+            "image" => "required|image|mimes:jpeg,png,jpg,gif,svg,webp|max:5120",
             "category_id" => "required|exists:categories,id",
             "published_at" => "nullable|datetime",
         ];

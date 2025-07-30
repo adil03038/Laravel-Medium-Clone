@@ -14,6 +14,6 @@
         </a>
     </div>
     <a href="#" class="">
-        <img class="rounded-r-lg w-48 h-full max-h-64 object-cover" src="{{Storage::url($post->image)}}" alt="" />
+        <img class="rounded-r-lg w-48 h-full max-h-64 object-cover" src="{{ $post->imageUrl() }}" alt="" />
     </a>
 </div>

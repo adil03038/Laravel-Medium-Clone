@@ -7,6 +7,7 @@ use App\Models\Post;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class PostController extends Controller
@@ -44,14 +45,21 @@ class PostController extends Controller
     {
         $data = $request->validated();
 
-        $image = $data["image"];
-        // unset($data['image']);  // not mandatory
+        // return dd($data);
+
+        // $image = $data["image"];
         $data["user_id"] = Auth::id();
         $data["slug"] = Str::slug($data['title']);
 
-        $imagePath = $image->store("posts","public");
-        $data['image'] = $imagePath;
-        Post::create($data);
+        // Save image to disk
+        // $imagePath = $image->store("posts", "public");
+        // $data["image"] = $imagePath;
+
+        // Create post
+        $post = Post::create($data);
+
+        // Add media from full path
+        $post->addMediaFromRequest("image")->toMediaCollection();
 
         return redirect()->route("dashboard");
     }
