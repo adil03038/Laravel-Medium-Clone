@@ -17,8 +17,12 @@ class PostController extends Controller
      */
     public function index()
     {
+        // \DB::listen(function ($query) {
+        //    \Log::info($query->sql);
+        // });
+
         $user = auth()->user();
-        $query = Post::latest();
+        $query = Post::with(["user","media"])->withCount("claps")->latest();
 
         if ($user) {
             $ids = $user->following()->pluck("users.id");
@@ -100,7 +104,11 @@ class PostController extends Controller
      * Display posts by category.
      */
     public function category(Category $category){
-        $posts = $category->posts()->latest()->paginate(10);
+        $posts = $category->posts()
+        ->with(["user","media"])
+        ->withCount("claps")
+        ->latest()
+        ->paginate(10);
         return view("post.index", compact("posts"));
     }
 }
