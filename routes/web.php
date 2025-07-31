@@ -11,6 +11,8 @@ Route::get("/@{user:username}", [PublicProfileController::class, "show"])->name(
 
 Route::get("/@{username}/{post:slug}", [PostController::class, "show"])->name("post.show");
 
+Route::get("/category/{category}", [PostController::class, "category"])->name("post.byCategory");
+
 Route::get('/', [PostController::class,"index"])->name('dashboard');
 Route::middleware(["auth", "verified"])->group(function (){
 
@@ -25,8 +27,6 @@ Route::middleware(["auth", "verified"])->group(function (){
     Route::delete("/post/{post}",[PostController::class,"destroy"])->name("post.destroy");
 
     Route::get("/my-posts",[PostController::class,"myPosts"])->name("myPosts");
-
-    Route::get("/category/{category}", [PostController::class, "category"])->name("post.byCategory");
 
     Route::post("/follow/{user}", [FollowerController::class, "followUnfollow"])->name("follow");
 
