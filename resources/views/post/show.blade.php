@@ -30,6 +30,17 @@
                 </div>
                 {{-- User Avatar --}}
 
+                @if ($post->user->id === auth()->id())              
+                    <div class="py-4 mt-8 border-t border-b border-gray-200 dark:border-gray-700">
+                        <x-primary-button class="" href="{{route('post.edit', $post->slug)}}">Edit Post</x-primary-button>
+                        <form action="{{route("post.destroy", $post)}}" method="post" class="inline-block">
+                            @csrf
+                            @method("delete")
+                            <x-danger-button class="">Delete Post</x-danger-button>
+                        </form>
+                    </div>
+                @endif
+
                 {{-- Clap Section --}}
                 <x-clap-button :post="$post" />
                 {{-- Clap Section --}}

@@ -53,7 +53,6 @@ class PostController extends Controller
 
         // $image = $data["image"];
         $data["user_id"] = Auth::id();
-        $data["slug"] = Str::slug($data['title']);
 
         // Save image to disk
         // $imagePath = $image->store("posts", "public");
@@ -81,15 +80,31 @@ class PostController extends Controller
      */
     public function edit(Post $post)
     {
-        //
+        if ($post->user_id !== auth()->id()) {
+            abort(403);
+        }
+        $categories = Category::get();
+        return view("post.edit", compact("post", "categories"));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Post $post)
+    public function update(PostCreateRequest $request, Post $post)
     {
-        //
+        if ($post->user_id !== auth()->id()) {
+            abort(403);
+        }
+        $data = $request->validated();
+
+        $post->update($data);
+
+        if ($data["image"] ?? false) {
+            // Add media from full path
+            $post->addMediaFromRequest("image")->toMediaCollection();
+        }
+
+        return redirect()->route("myPosts")->with("success", "Post updated successfully.");
     }
 
     /**
@@ -97,7 +112,11 @@ class PostController extends Controller
      */
     public function destroy(Post $post)
     {
-        //
+        if ($post->user_id !== auth()->id()) {
+            abort(403);
+        }
+        $post->delete();
+        return redirect()->route("myPosts")->with("success", "Post deleted successfully.");
     }
 
     /**
@@ -105,6 +124,17 @@ class PostController extends Controller
      */
     public function category(Category $category){
         $posts = $category->posts()
+        ->with(["user","media"])
+        ->withCount("claps")
+        ->latest()
+        ->paginate(10);
+        return view("post.index", compact("posts"));
+    }
+
+    public function myPosts(){
+        $user = auth()->user();
+
+        $posts = $user->posts()
         ->with(["user","media"])
         ->withCount("claps")
         ->latest()
