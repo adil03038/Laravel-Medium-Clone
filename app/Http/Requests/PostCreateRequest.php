@@ -26,7 +26,7 @@ class PostCreateRequest extends FormRequest
             "content" => "required",
             "image" => "required|image|mimes:jpeg,png,jpg,gif,svg,webp|max:5120",
             "category_id" => "required|exists:categories,id",
-            "published_at" => "nullable|datetime",
+            "published_at" => "nullable|date",
         ];
     }
 }
